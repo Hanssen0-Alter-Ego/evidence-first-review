@@ -14,6 +14,8 @@ Tests require a safe execution environment. Browser evidence requires a browser,
 
 Keep the verifier read-only. An authorized publisher must independently establish the authenticated account's stable ID, live repository/item/head, target ownership, duplicate state, and permitted operation. Its tools must support the exact commit and changed-line range, COMMENT-only reviews, and read-after-write verification. If they cannot, retain the review result without publishing. A generic text box or access token alone does not satisfy this contract.
 
+When the host provides the `github-cli-vault` skill, use it to choose a GitHub access path. When using GitHub Review MCP, use the bundled `github-review-mcp` skill for tool calls and write receipts. Neither replaces this workflow's publication and resolution gates.
+
 Use the host's credential and approval mechanisms. Do not include credentials in prompts or configuration. Browser, API, CLI, or connector choices are adapter details and do not relax [publication gates](github-publishing.md) or [trust boundaries](boundaries.md).
 
 ## Optional follow-up
