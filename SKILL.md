@@ -2,7 +2,7 @@
 name: evidence-first-review
 description: Review an explicitly scoped GitHub pull request or issue, verify actionable defects at an exact commit, and maintain authorized review findings. Use for evidence-based review and follow-up, not implementation, merging, or automatic monitoring.
 metadata:
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Evidence-First Review
@@ -12,6 +12,10 @@ Produce useful, reproducible review evidence with restrained publishing. The wor
 ## Match the host capabilities
 
 Read [runtime adapters](references/runtime-adapters.md) when setting up or changing hosts. Read-only review needs access to the scoped source, exact refs, and relevant context. Independent review additionally needs a fresh isolated reviewer; tests and browser evidence require suitable safe execution tools. Publishing is optional and requires verified identity, authorization, exact-target writes, and read-back support. Missing capabilities must remain explicit limits, never assumed successes.
+
+## Coordinate reliable review jobs
+
+For delegated and event-driven review, use the [coordinator contract](references/coordinator-reliability.md). It separates the durable claim and publication gates from isolated review work. The included synthetic scenarios can be run with `node --test tests/coordinator-scenarios.test.mjs`; they illustrate the protocol and do not exercise any host integration.
 
 ## Establish scope
 
